@@ -362,6 +362,17 @@
 - 検証：20本保存→14本切り詰め、満杯時の追加ブロックと警告、外してからの追加、満杯時の伝説入手（added:false）。エラー0件。
 - 仕様書 v4.5 に反映（§4）。
 
+## 変更履歴：BGMにマーチ2曲を採用（v0.31.0、2026-12-05）
+- 企画チャットでの決定（2026-12-05、ユーザーが nono 提案を採用）：FIELD GOLF のBGM候補としてマーチ枠（ラデツキー行進曲／威風堂々）を採用。既存BGMとの兼ね合いは制作側の判断として以下に決めた。
+  - ラデツキー行進曲（J.シュトラウス1世）：タイトル〜各ホールの開始、最初のショットまで。大会の開会・式典の位置づけ。
+  - 威風堂々 第1番トリオ（エルガー）：ホールアウト後の結果画面。凱旋の位置づけ。ギブアップでは流さない。
+  - 既存の爽快ループ：プレイ中（最初のショット以降）。マーチは場面の区切り、ループはプレイ中、と役割分担。
+- 実装：SONGS テーブル＋ setBgmSong() で3曲切替（曲ごとにテンポ／ステップ数／マーチ小太鼓の有無）。切替点は loadCourse（ホール開始）／fire の1打目／holed()。マーチにはスネア（バンドパスノイズ）を裏拍に追加。
+- 採譜：ラデツキーは Wikipedia 掲載の LilyPond 楽譜（C major、冒頭ストレイン4小節）から。威風堂々は G major の歌唱譜（Seland 編曲譜を目視採譜、トリオ主題6小節＝"Land of Hope and Glory" のフレーズ）。両作曲家とも死後70年経過で著作権終了。ラデツキー第4小節の低音 G は旋律のまとまりのため G3→G4 に置いた（編曲上の選択として明記）。
+- TDZ 教訓：buildCourse が setBgmSong を呼ぶため、曲データと切替関数は buildCourse(0) より前に宣言（2回目の TDZ 踏み抜き。検証の初回ブートで検出して修正）。
+- 検証：全3曲112ステップのスケジュール実行で例外なし／開始=radetzky、1打目→play、次ホール→radetzky、ホールアウト→pomp を実測。エラー0件。
+- 仕様書 v4.6（§13）、共通BGMセット文書のタイトル別採用に反映。
+
 ## 公開時に必要なファイル
 - `index.html`、`golfer.png`、`flag.png`、`swing_address.png`、`swing_takeback.png`、`swing_back.png`、`swing_down.png`、`swing_impact.png`、`swing_follow.png`、`swing_finish.png` の10点に、v0.10 から `icon-512.png`、`icon-192.png`、`icon-180.png`、`favicon-32.png`、`manifest.webmanifest`、`version.txt` と `logo.jpg`（v0.11〜）を加えた点（公開リポジトリ ukos/nono-field-golf-playground のルートに同列で配置。index.html は相対パスで参照）。
 - `shots/` と本メモは公開不要（ソースリポジトリ ukos/nono-field-golf 側に置く想定）。
