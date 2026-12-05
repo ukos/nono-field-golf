@@ -373,6 +373,14 @@
 - 検証：全3曲112ステップのスケジュール実行で例外なし／開始=radetzky、1打目→play、次ホール→radetzky、ホールアウト→pomp を実測。エラー0件。
 - 仕様書 v4.6（§13）、共通BGMセット文書のタイトル別採用に反映。
 
+## 変更履歴：マーチを編曲ルール対応の4〜5声化（v0.32.0、2026-12-05）
+- 追加指示（2026-12-05 ユーザー）：編曲ルール「単音禁止。旋律だけの単音ラインで起こさず、和声は最低でも三度の響き、基本は4〜5声」。v0.31.0 のマーチは旋律＋ベースでルール未達だったため組み直し。
+- 構成：旋律（プラック）＋旋律の下の三度ハーモニー（RAD_HARM／POMP_HARM、プラック弱）＋小節ごとの和音パッド3音（padNote、持続音で三度の響きを常時確保）＋ベース＋小太鼓。鳴っている瞬間は常に4〜5声。
+- 和音：ラデツキー C／C／Am／G、威風堂々 G／C／G／D／G／D（採譜した歌唱譜のコード記号に準拠）。
+- プレイ中ループはクラシックBGMセットの起こし対象ではないため対象外（従来どおり）。
+- 検証：全3曲112ステップのスケジュール実行で例外なし、データ配列の長さ整合（HARM は MEL と同長、CHORDS は小節数一致）。エラー0件。
+- 仕様書 v4.7 に反映（§9）。
+
 ## 公開時に必要なファイル
 - `index.html`、`golfer.png`、`flag.png`、`swing_address.png`、`swing_takeback.png`、`swing_back.png`、`swing_down.png`、`swing_impact.png`、`swing_follow.png`、`swing_finish.png` の10点に、v0.10 から `icon-512.png`、`icon-192.png`、`icon-180.png`、`favicon-32.png`、`manifest.webmanifest`、`version.txt` と `logo.jpg`（v0.11〜）を加えた点（公開リポジトリ ukos/nono-field-golf-playground のルートに同列で配置。index.html は相対パスで参照）。
 - `shots/` と本メモは公開不要（ソースリポジトリ ukos/nono-field-golf 側に置く想定）。
