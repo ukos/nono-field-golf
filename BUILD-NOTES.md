@@ -381,6 +381,13 @@
 - 検証：全3曲112ステップのスケジュール実行で例外なし、データ配列の長さ整合（HARM は MEL と同長、CHORDS は小節数一致）。エラー0件。
 - 仕様書 v4.7 に反映（§9）。
 
+## 変更履歴：タイトル画面でBGMが鳴るように（v0.33.0、2026-12-05）
+- 修正依頼（2026-12-05、実機確認）：タイトル画面で音楽が流れていない。Stage Actor / THE HUNTED と同じ形に。
+- 従来はスプラッシュのタップ＝音声開始＋画面遷移が同時だったため、タイトル表示中に音楽が鳴る時間がなかった。
+- 2段階化：最初のタップ／キー操作で音声だけを開始（タイトル画面のままラデツキーが流れ、表示は TAP TO PLAY に切替）、次のタップ／キーでゲーム開始。
+- 検証：1回目のタップで「画面は表示のまま・AudioContext 生成・BGM オン・曲は radetzky」、2回目で画面遷移。キー操作でも同じ2段階。エラー0件。
+- 仕様書 v4.8 に反映（§9 起動フロー）。
+
 ## 公開時に必要なファイル
 - `index.html`、`golfer.png`、`flag.png`、`swing_address.png`、`swing_takeback.png`、`swing_back.png`、`swing_down.png`、`swing_impact.png`、`swing_follow.png`、`swing_finish.png` の10点に、v0.10 から `icon-512.png`、`icon-192.png`、`icon-180.png`、`favicon-32.png`、`manifest.webmanifest`、`version.txt` と `logo.jpg`（v0.11〜）を加えた点（公開リポジトリ ukos/nono-field-golf-playground のルートに同列で配置。index.html は相対パスで参照）。
 - `shots/` と本メモは公開不要（ソースリポジトリ ukos/nono-field-golf 側に置く想定）。
