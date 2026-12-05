@@ -388,6 +388,13 @@
 - 検証：1回目のタップで「画面は表示のまま・AudioContext 生成・BGM オン・曲は radetzky」、2回目で画面遷移。キー操作でも同じ2段階。エラー0件。
 - 仕様書 v4.8 に反映（§9 起動フロー）。
 
+## 変更履歴：タイトル画面は開始操作まで留まる（確認＋締め、v0.34.0、2026-12-05）
+- 追加依頼（2026-12-05 ユーザー指摘）：何も押していないのにタイトル画面から遷移するタイトルがある。FIELD GOLF でも自動遷移しないよう確認・修正すること。
+- 確認結果：遷移経路は開始操作（タップ／キー）だけ。無入力で35秒放置してもタイトル画面は維持され、BGMも鳴り始めないことを実測。自動遷移の経路なし。
+- 締め：v0.33.0 で足したキーの受け付けが「どのキーでも」だったため、開始操作を Enter／Space に限定（矢印キーなどでは鳴らさない・遷移しない）。
+- 検証：矢印キーで無反応、Enter で2段階が進む、タップの2段階も維持。エラー0件。
+- 仕様書 v4.9 に反映（§9 起動フロー）。
+
 ## 公開時に必要なファイル
 - `index.html`、`golfer.png`、`flag.png`、`swing_address.png`、`swing_takeback.png`、`swing_back.png`、`swing_down.png`、`swing_impact.png`、`swing_follow.png`、`swing_finish.png` の10点に、v0.10 から `icon-512.png`、`icon-192.png`、`icon-180.png`、`favicon-32.png`、`manifest.webmanifest`、`version.txt` と `logo.jpg`（v0.11〜）を加えた点（公開リポジトリ ukos/nono-field-golf-playground のルートに同列で配置。index.html は相対パスで参照）。
 - `shots/` と本メモは公開不要（ソースリポジトリ ukos/nono-field-golf 側に置く想定）。
