@@ -395,6 +395,12 @@
 - 検証：矢印キーで無反応、Enter で2段階が進む、タップの2段階も維持。エラー0件。
 - 仕様書 v4.9 に反映（§9 起動フロー）。
 
+## 変更履歴：iOS の音声解錠に対応（v0.35.0、2026-12-05）
+- 他タイトル（MESH v5.59）で判明した教訓：iOS Safari は pointerdown を音声解錠のジェスチャとして扱わず、pointerdown だけで AudioContext を作ると実機で無音のままになる（ヘッドレス検証では通ってしまう）。FIELD GOLF のタイトルも pointerdown のみだったため、実機でタイトルBGMが鳴らなかった本命の原因はこちらと判断。
+- 対応：解錠（audio()）は pointerdown／touchend／click／keydown の全部で試みる。段階の進行は pointerdown のみ（click は pointerdown が来ない環境向けの予備）にして、1タップで二重に進まないようにした。時間デバウンス方式は低速環境で破れたため不採用（検証で検出）。
+- 検証：タップ2段階（1回目=武装のみ・二重進行なし、2回目=開始）、Enter 2段階、矢印キー無反応。エラー0件。※iOS 実機の解錠可否はヘッドレスでは証明できないため、実績のある方式（THE HUNTED と同じ click 解錠を含む構成）に寄せた。
+- 仕様書 v4.10 に反映（§9 起動フロー）。
+
 ## 公開時に必要なファイル
 - `index.html`、`golfer.png`、`flag.png`、`swing_address.png`、`swing_takeback.png`、`swing_back.png`、`swing_down.png`、`swing_impact.png`、`swing_follow.png`、`swing_finish.png` の10点に、v0.10 から `icon-512.png`、`icon-192.png`、`icon-180.png`、`favicon-32.png`、`manifest.webmanifest`、`version.txt` と `logo.jpg`（v0.11〜）を加えた点（公開リポジトリ ukos/nono-field-golf-playground のルートに同列で配置。index.html は相対パスで参照）。
 - `shots/` と本メモは公開不要（ソースリポジトリ ukos/nono-field-golf 側に置く想定）。
