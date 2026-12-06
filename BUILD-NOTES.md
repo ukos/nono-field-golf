@@ -420,6 +420,13 @@
 - 検証（全ケース実測、エラー0件）：読み込み直後は AudioContext 未生成で無入力でも留まる／ボタンを最初の操作でタップ→1回目は音楽のみでタイトル維持、2回目で開始／つづけるも同ゲートで2回目に到達コース再開／はじめる（セーブ有）→1回目は音楽のみ、その後3回確認で初期化して開始／地のタップ→音楽のみ、その後のボタンで開始／サウンドオフ→ゲートなし（セーブ有は1回目から確認フロー、セーブ無は1回目で開始、音声は生成されない）。
 - 仕様書 v4.12 に反映（§9 起動フロー）。
 
+## 変更履歴：効果音の標準（nono-sfx）展開（v0.38.0、2026-12-07）
+- ユーザー決定（2026-12-07）により、THE WOLF で導入したフリー素材の効果音を NONO GAMES 標準として展開。置き場は文書リポジトリ ukos/nono-games-docs の `nono-sfx/`（Kenney CC0、商用可・表記義務なし）。
+- 共通部品 `nono-sfx.js` を index.html に内蔵し、使う 32 ファイルを `assets/sfx/` に配置。`sfxInit(AC, サウンドバス, "assets/sfx/")` を解錠時（audio()）に呼び、BGM と同じバスに流すため、サウンド設定オフで BGM と効果音が一緒に止まる（実測：オフ時のバスゲイン ≒ 0）。
+- 割り当て：打撃 impactGeneric_light（ベスト時は大きめ）／パット impactSoft_medium／着地は地面別（柔 impactSoft_medium、砂・雪・湿原 impactSoft_heavy、アスファルト・石 impactPlate_light）／転がりは地面別の足音素材を断続再生（草 footstep_grass、雪 footstep_snow、硬い地面 footstep_concrete、砂・湿原は land_muffle）／立体物の衝突は木 impactWood_medium・建物や岩など impactMetal_light／カップイン drop_001・002＋confirmation_002／スイングの風切りは共通部品の合成 whoosh／操作音 click_001（開始・次のコース・コース選択）・select_001（クラブ・スピン・各種チップ）・open_001／close_001（設定の開閉）・error_003（バッグ満杯）／伝説クラブ入手 confirmation_002。水はねと飛行中の風・環境の風は従来の合成音のまま。足音は歩行移動がないため対象外。
+- 検証（実測、エラー0件）：全32ファイルの読み込み完了／全18種の音が再生可能／実ショットで打撃・着地・転がりが発火／実ホールアウトでパット・カップイン・成功音が発火（打つ前とのタイムスタンプ差で分離測定）／設定の開閉音／サウンドオフでバスゲイン ≒ 0。
+- BGM・曲データ・セーブ・タイトル開始ゲート・クラブ長の規約は無変更。
+
 ## 公開時に必要なファイル
 - `index.html`、`golfer.png`、`flag.png`、`swing_address.png`、`swing_takeback.png`、`swing_back.png`、`swing_down.png`、`swing_impact.png`、`swing_follow.png`、`swing_finish.png` の10点に、v0.10 から `icon-512.png`、`icon-192.png`、`icon-180.png`、`favicon-32.png`、`manifest.webmanifest`、`version.txt` と `logo.jpg`（v0.11〜）を加えた点（公開リポジトリ ukos/nono-field-golf-playground のルートに同列で配置。index.html は相対パスで参照）。
 - `shots/` と本メモは公開不要（ソースリポジトリ ukos/nono-field-golf 側に置く想定）。
